@@ -1,11 +1,24 @@
 import asyncio
+import os
+
 from pyrogram import Client
-from config import API_ID, API_HASH
+import config
+
 
 async def auth():
-    app = Client("my_mirror_bot", api_id=API_ID, api_hash=API_HASH)
+    os.makedirs(config.SESSION_DIR, exist_ok=True)
+    app = Client(
+        config.SESSION_NAME,
+        api_id=config.API_ID,
+        api_hash=config.API_HASH,
+        workdir=config.SESSION_DIR,
+        proxy=config.PROXY,
+    )
     await app.start()
-    print("Session OK! File: my_mirror_bot.session")
+    session_path = os.path.join(config.SESSION_DIR, f"{config.SESSION_NAME}.session")
+    print(f"Session OK! File: {session_path}")
     await app.stop()
 
-asyncio.run(auth())
+
+if __name__ == "__main__":
+    asyncio.run(auth())

@@ -1,15 +1,21 @@
 # Telegram session files — contain full account access, NEVER commit
 *.session
 *.session-journal
+*.session-wal
+*.session-shm
+session/
 
-# Config with secrets
-config.py
+# Environment files with secrets
+.env
+.env.*
+!.env.example
 
 # Python
 __pycache__/
 *.py[cod]
 *.pyo
-.env
+.venv/
+venv/
 
 # Docker
 .dockerenv
@@ -26,12 +32,30 @@ Thumbs.db
 # Logs
 *.log
 
-# AI / editor
+# AI / editor / project memory files — never commit to public repo
+MEMORY.md
+PROJECT_MEMORY.md
+CLAUDE.md
+AGENTS.md
+GEMINI.md
+CODEX.md
+PROMPT_*.md
+memory/
 .claude/
 .claudecode.json
+.agents/
+.agent/
+.gemini/
+.cursor/
+.cursorrules
+.windsurf/
+.windsurfrules
+.aider*
+.copilot/
 
 # Debug / one-off scripts
 debug.py
 debug_mirror.py
 check_target.py
 check_session.py
+delete_dupes.py
